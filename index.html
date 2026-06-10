@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESC Algeria — Plateforme IA Étudiants</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #1E3A5F;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --green: #2ECC71;
+    --red: #E74C3C;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--cream); font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--cream); text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 10px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 0.875rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; border-radius: 4px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO 3D ── */
+  #hero {
+    position: relative; height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #hero-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 800px; padding: 0 24px;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white); margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em { color: var(--gold); font-style: normal; }
+  .hero-subtitle {
+    font-size: 1.1rem; color: rgba(245,240,232,0.7);
+    line-height: 1.7; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 16px 36px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    cursor: pointer; border-radius: 6px;
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,240,232,0.3);
+    padding: 16px 36px;
+    font-family: 'Space Grotesp', sans-serif;
+    font-weight: 500; font-size: 1rem;
+    cursor: pointer; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 2; opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .hero-scroll span { font-size: 0.75rem; letter-spacing: 2px; color: rgba(245,240,232,0.4); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%,100% { opacity:0.3; } 50% { opacity:1; } }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; max-width: 1300px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    line-height: 1.15; color: var(--white); margin-bottom: 16px;
+  }
+  .section-title em { color: var(--gold); font-style: normal; }
+  .section-desc { color: rgba(245,240,232,0.65); font-size: 1.05rem; line-height: 1.8; max-width: 600px; }
+  .divider { border: none; height: 1px; background: var(--glass-border); margin: 0; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 40px 48px; gap: 24px; flex-wrap: wrap;
+    border-radius: 12px; margin: 0 48px;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; letter-spacing: 1px; color: rgba(245,240,232,0.5); margin-top: 4px; text-transform: uppercase; }
+
+  /* ── APP SECTION ── */
+  #app-section { padding-top: 80px; }
+  .app-container {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; overflow: hidden;
+    max-width: 900px; margin: 60px auto 0;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+  .app-header {
+    background: var(--navy-mid);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .app-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: var(--red); }
+  .dot-y { background: var(--gold); }
+  .dot-g { background: var(--green); }
+  .app-title-bar {
+    margin-left: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem; font-weight: 600; color: var(--cream);
+  }
+  .app-body { padding: 32px; }
+
+  /* Step indicator */
+  .steps-indicator {
+    display: flex; align-items: center; gap: 0; margin-bottom: 32px;
+    justify-content: center;
+  }
+  .step-item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    flex: 1;
+  }
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem;
+    border: 2px solid var(--glass-border);
+    color: rgba(245,240,232,0.4);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .step-circle.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .step-circle.done { background: var(--green); color: var(--navy); border-color: var(--green); }
+  .step-label { font-size: 0.7rem; color: rgba(245,240,232,0.4); letter-spacing: 0.5px; text-align: center; }
+  .step-line { height: 2px; background: var(--glass-border); flex: 1; margin-top: -24px; }
+  .step-line.done { background: var(--green); }
+
+  /* Select cards */
+  .select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 20px; }
+  .select-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px; padding: 16px 12px;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .select-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .select-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.15); }
+  .select-card .card-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .select-card .card-name { font-size: 0.8rem; font-weight: 600; color: var(--cream); }
+  .select-card .card-sub { font-size: 0.7rem; color: rgba(245,240,232,0.4); margin-top: 3px; }
+
+  /* Chat zone */
+  .chat-zone {
+    background: rgba(0,0,0,0.2); border-radius: 10px;
+    padding: 20px; min-height: 200px; max-height: 300px;
+    overflow-y: auto; margin-top: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .msg { display: flex; gap: 10px; margin-bottom: 16px; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: var(--navy); flex-shrink: 0;
+  }
+  .msg.user .msg-avatar { background: var(--navy-mid); color: var(--cream); }
+  .msg-bubble {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px 12px 12px 0;
+    padding: 10px 14px; font-size: 0.9rem; line-height: 1.6;
+    max-width: 80%;
+  }
+  .msg.user .msg-bubble { background: rgba(201,168,76,0.15); border-radius: 12px 12px 0 12px; }
+
+  .chat-input-row {
+    display: flex; gap: 10px; margin-top: 16px; align-items: flex-end;
+  }
+  .chat-input {
+    flex: 1; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--glass-border); border-radius: 8px;
+    padding: 12px 16px; color: var(--cream);
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    resize: none; outline: none; min-height: 44px; max-height: 120px;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-input::placeholder { color: rgba(245,240,232,0.3); }
+  .send-btn {
+    background: var(--gold); color: var(--navy);
+    border: none; border-radius: 8px; width: 44px; height: 44px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.2s; flex-shrink: 0;
+  }
+  .send-btn:hover { background: var(--gold-light); transform: scale(1.05); }
+
+  .quota-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding: 8px 12px;
+    background: rgba(255,255,255,0.03); border-radius: 6px;
+    font-size: 0.8rem; color: rgba(245,240,232,0.5);
+  }
+  .quota-dots { display: flex; gap: 5px; }
+  .quota-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); transition: background 0.3s; }
+  .quota-dot.used { background: rgba(255,255,255,0.15); }
+  .file-upload-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .file-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed var(--glass-border);
+    border-radius: 6px; padding: 8px 14px;
+    font-size: 0.78rem; color: rgba(245,240,232,0.5);
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .file-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Nav buttons in app */
+  .app-nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+  .nav-back {
+    background: transparent; border: 1px solid var(--glass-border);
+    color: rgba(245,240,232,0.5); padding: 10px 20px;
+    border-radius: 6px; cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; transition: all 0.2s;
+  }
+  .nav-back:hover { border-color: var(--cream); color: var(--cream); }
+  .nav-next {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 10px 24px;
+    border-radius: 6px; cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 0.85rem; transition: all 0.2s;
+  }
+  .nav-next:hover { background: var(--gold-light); }
+
+  /* ── FEATURES ── */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+  .feature-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 14px; padding: 32px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.4); }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+  .feature-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 10px; }
+  .feature-desc { font-size: 0.875rem; color: rgba(245,240,232,0.6); line-height: 1.7; }
+  .feature-badge {
+    display: inline-block; margin-top: 14px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .badge-free { background: rgba(46,204,113,0.15); color: var(--green); border: 1px solid rgba(46,204,113,0.3); }
+  .badge-premium { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ── PRICING ── */
+  #pricing { background: linear-gradient(180deg, var(--navy) 0%, rgba(30,58,95,0.3) 50%, var(--navy) 100%); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 60px; }
+  .pricing-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 36px 28px;
+    position: relative; transition: all 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: var(--gold); background: rgba(201,168,76,0.06);
+    transform: scale(1.03);
+  }
+  .pricing-card.featured::before {
+    content: 'POPULAIRE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy); padding: 4px 16px;
+    border-radius: 20px; font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+  }
+  .plan-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--gold); margin-bottom: 8px; }
+  .plan-price { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--white); line-height: 1; }
+  .plan-price span { font-size: 1rem; font-family: 'Inter', sans-serif; font-weight: 400; color: rgba(245,240,232,0.5); }
+  .plan-desc { font-size: 0.85rem; color: rgba(245,240,232,0.5); margin: 10px 0 24px; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .plan-features li { font-size: 0.875rem; color: rgba(245,240,232,0.7); display: flex; align-items: center; gap: 8px; }
+  .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .plan-features li.no::before { content: '✗'; color: rgba(245,240,232,0.2); }
+  .plan-features li.no { color: rgba(245,240,232,0.3); }
+  .plan-btn {
+    width: 100%; padding: 14px; border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .plan-btn.outline { background: transparent; border: 1px solid var(--glass-border); color: var(--cream); }
+  .plan-btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+  .plan-btn.solid { background: var(--gold); border: none; color: var(--navy); }
+  .plan-btn.solid:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* CCP info */
+  .ccp-box {
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px; padding: 24px 28px; margin-top: 40px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .ccp-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+  .ccp-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--gold); margin-bottom: 8px; }
+  .ccp-details { font-size: 0.85rem; color: rgba(245,240,232,0.65); line-height: 1.8; }
+  .ccp-number { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--white); letter-spacing: 1px; }
+
+  /* ── SPECIALTIES ── */
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 48px; }
+  .spec-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 24px 20px; text-align: center;
+    transition: all 0.3s; cursor: default;
+  }
+  .spec-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .spec-icon { font-size: 2rem; margin-bottom: 10px; }
+  .spec-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--white); line-height: 1.4; }
+  .spec-years { font-size: 0.75rem; color: rgba(245,240,232,0.4); margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--glass-border);
+    padding: 48px; text-align: center;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); margin-bottom: 12px; }
+  .footer-tagline { font-size: 0.85rem; color: rgba(245,240,232,0.4); margin-bottom: 24px; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .footer-links a { color: rgba(245,240,232,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,240,232,0.25); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(10,22,40,0.9); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #0E1E35; border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 40px; max-width: 480px; width: 100%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: transparent; border: none; color: rgba(245,240,232,0.5);
+    font-size: 1.2rem; cursor: pointer; padding: 4px 8px;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--cream); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 8px; }
+  .modal p { font-size: 0.9rem; color: rgba(245,240,232,0.6); margin-bottom: 24px; }
+
+  /* Loading overlay */
+  .loading-overlay {
+    display: none; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px; color: rgba(245,240,232,0.5); font-size: 0.85rem;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(201,168,76,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Premium upgrade prompt */
+  .upgrade-prompt {
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px; padding: 20px; text-align: center; margin-top: 16px;
+    display: none;
+  }
+  .upgrade-prompt.show { display: block; }
+  .upgrade-prompt p { font-size: 0.9rem; color: rgba(245,240,232,0.7); margin-bottom: 12px; }
+
+  /* section full-width wrappers */
+  .section-wrapper { max-width: 1300px; margin: 0 auto; padding: 0 48px; }
+  .section-full { padding: 100px 0; }
+
+  /* ── ADMIN STYLES ── */
+  .admin-tab {
+    background: transparent; border: none;
+    color: rgba(245,240,232,0.5);
+    padding: 16px 20px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; border-bottom: 2px solid transparent;
+    transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .admin-tab:hover { color: var(--cream); }
+  .admin-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .admin-panel { animation: fadeUp 0.4s forwards; }
+  .admin-kpi-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 20px 24px;
+  }
+  .kpi-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .kpi-value { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 4px; }
+  .kpi-label { font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-bottom: 6px; }
+  .kpi-trend { font-size: 0.75rem; color: var(--green); font-family: 'Space Grotesk', sans-serif; }
+  .th-admin { padding: 12px 16px; text-align: left; font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,240,232,0.4); }
+  .td-admin { padding: 12px 16px; font-size: 0.875rem; color: rgba(245,240,232,0.8); border-top: 1px solid rgba(255,255,255,0.04); }
+  .admin-btn-gold {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 10px 18px; border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .admin-btn-gold:hover { background: var(--gold-light); }
+  .admin-btn-outline {
+    background: transparent; color: var(--cream);
+    border: 1px solid var(--glass-border); padding: 9px 16px; border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.82rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .admin-btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .badge-plan-free { background: rgba(255,255,255,0.08); color: rgba(245,240,232,0.6); padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+  .badge-plan-premium { background: rgba(201,168,76,0.2); color: var(--gold); padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; border: 1px solid rgba(201,168,76,0.3); }
+  .badge-status-active { background: rgba(46,204,113,0.15); color: var(--green); padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+  .badge-status-disabled { background: rgba(231,76,60,0.1); color: #ff6b6b; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+  .payment-pending-card {
+    background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px; padding: 18px 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .stats-bar { margin: 0 20px; }
+    .section-wrapper { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ESC <span>Algeria</span></div>
+  <ul class="nav-links">
+    <li><a href="#app-section">Assistant IA</a></li>
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#specialites">Spécialités</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+  </ul>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button class="nav-cta" onclick="document.getElementById('app-section').scrollIntoView({behavior:'smooth'})">Commencer</button>
+    <button onclick="openAdminLogin()" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:rgba(245,240,232,0.5);padding:10px 16px;border-radius:4px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;letter-spacing:1px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.3)';this.style.color='rgba(245,240,232,0.5)'">⚙ ADMIN</button>
+  </div>
+</nav>
+
+<!-- HERO 3D -->
+<div id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">École Supérieure de Commerce — Algérie</div>
+    <h1 class="hero-title">Ton assistant <em>IA</em><br>pour réussir à l'ESC</h1>
+    <p class="hero-subtitle">Posez vos questions de cours, obtenez des explications personnalisées, générez des exposés et des séries de TD — adapté aux cycles Prépa, Master 1 et spécialités.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('app-section').scrollIntoView({behavior:'smooth'})">Commencer gratuitement</button>
+      <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Découvrir les fonctionnalités</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">5</div>
+    <div class="stat-label">Années de formation</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">6</div>
+    <div class="stat-label">Spécialités couvertes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">12+</div>
+    <div class="stat-label">Modules Prépa & Master</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">IA</div>
+    <div class="stat-label">Agents intelligents</div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<section id="app-section">
+  <div class="section-eyebrow">Assistant Intelligent</div>
+  <h2 class="section-title">Pose ta question,<br><em>obtiens une réponse</em></h2>
+  <p class="section-desc">Sélectionne ton année et ton module, puis interroge l'IA spécialisée sur ton programme ESC.</p>
+
+  <div class="app-container">
+    <div class="app-header">
+      <div class="app-dot dot-r"></div>
+      <div class="app-dot dot-y"></div>
+      <div class="app-dot dot-g"></div>
+      <div class="app-title-bar">ESC Algeria — Agent IA pédagogique</div>
+    </div>
+    <div class="app-body">
+      <!-- STEP INDICATOR -->
+      <div class="steps-indicator">
+        <div class="step-item">
+          <div class="step-circle active" id="step1-circle">1</div>
+          <div class="step-label">Année</div>
+        </div>
+        <div class="step-line" id="line-1-2"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step2-circle">2</div>
+          <div class="step-label">Module</div>
+        </div>
+        <div class="step-line" id="line-2-3"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step3-circle">3</div>
+          <div class="step-label">Questions</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: ANNÉE -->
+      <div id="step1" class="step-content">
+        <p style="font-size:0.9rem;color:rgba(245,240,232,0.6);margin-bottom:16px;">Sélectionne ton année d'études :</p>
+        <div class="select-grid">
+          <div class="select-card" onclick="selectYear(this,'Prépa 1ère année')">
+            <div class="card-icon">📘</div>
+            <div class="card-name">Prépa 1</div>
+            <div class="card-sub">1ère année</div>
+          </div>
+          <div class="select-card" onclick="selectYear(this,'Prépa 2ème année')">
+            <div class="card-icon">📗</div>
+            <div class="card-name">Prépa 2</div>
+            <div class="card-sub">2ème année</div>
+          </div>
+          <div class="select-card" onclick="selectYear(this,'Master 1')">
+            <div class="card-icon">📙</div>
+            <div class="card-name">Master 1</div>
+            <div class="card-sub">3ème année</div>
+          </div>
+          <div class="select-card" onclick="selectYear(this,'Master 2 — Spécialité 1')">
+            <div class="card-icon">🎓</div>
+            <div class="card-name">Master 2</div>
+            <div class="card-sub">4ème année</div>
+          </div>
+          <div class="select-card" onclick="selectYear(this,'Master 2 — Spécialité 2')">
+            <div class="card-icon">🏆</div>
+            <div class="card-name">Master 2+</div>
+            <div class="card-sub">5ème année</div>
+          </div>
+        </div>
+        <div class="app-nav-row">
+          <div></div>
+          <button class="nav-next" id="next1-btn" onclick="goToStep(2)" disabled style="opacity:0.4;cursor:not-allowed;">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: MODULE -->
+      <div id="step2" class="step-content" style="display:none;">
+        <p style="font-size:0.9rem;color:rgba(245,240,232,0.6);margin-bottom:16px;">Sélectionne ton module :</p>
+        <div class="select-grid" id="module-grid"></div>
+        <div class="app-nav-row">
+          <button class="nav-back" onclick="goToStep(1)">← Retour</button>
+          <button class="nav-next" id="next2-btn" onclick="goToStep(3)" disabled style="opacity:0.4;cursor:not-allowed;">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: CHAT -->
+      <div id="step3" class="step-content" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <p style="font-size:0.85rem;color:rgba(245,240,232,0.5);">Module : <span id="chat-context-label" style="color:var(--gold);font-weight:600;"></span></p>
+        </div>
+        <div class="chat-zone" id="chat-zone">
+          <div class="msg">
+            <div class="msg-avatar">IA</div>
+            <div class="msg-bubble">Bonjour ! Je suis ton assistant spécialisé ESC Algeria. Pose-moi tes questions sur <strong id="ia-module-name"></strong> — je suis là pour t'aider à comprendre, réviser et progresser. 🎓</div>
+          </div>
+        </div>
+        <div class="loading-overlay" id="loading-indicator">
+          <div class="spinner"></div>
+          <span>L'agent IA analyse ta question...</span>
+        </div>
+        <div class="quota-bar">
+          <span>Questions gratuites restantes :</span>
+          <div class="quota-dots">
+            <div class="quota-dot" id="q1"></div>
+            <div class="quota-dot" id="q2"></div>
+            <div class="quota-dot" id="q3"></div>
+            <div class="quota-dot" id="q4"></div>
+            <div class="quota-dot" id="q5"></div>
+          </div>
+        </div>
+        <div class="file-upload-row">
+          <label class="file-btn" id="file1-label">
+            📎 Importer fichier 1
+            <input type="file" id="file1-input" style="display:none;" onchange="handleFileUpload(1,this)">
+          </label>
+          <label class="file-btn" id="file2-label">
+            📎 Importer fichier 2
+            <input type="file" id="file2-input" style="display:none;" onchange="handleFileUpload(2,this)">
+          </label>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chat-input" placeholder="Pose ta question ici... (ex: Explique-moi la loi des grands nombres)" rows="2" onkeydown="handleEnter(event)"></textarea>
+          <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+        <div class="upgrade-prompt" id="upgrade-prompt">
+          <p>🔒 Tu as utilisé tes 5 questions gratuites. Passe en <strong style="color:var(--gold);">Premium</strong> pour des questions illimitées !</p>
+          <button class="plan-btn solid" style="max-width:200px;margin:0 auto;" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Voir les offres Premium</button>
+        </div>
+        <div class="app-nav-row" style="margin-top:12px;">
+          <button class="nav-back" onclick="goToStep(2)">← Changer de module</button>
+          <div style="display:flex;gap:8px;">
+            <button class="nav-next" onclick="openExposeModal()" style="background:rgba(201,168,76,0.15);color:var(--gold);border:1px solid var(--gold);">📝 Générer exposé</button>
+            <button class="nav-next" onclick="openTDModal()">📋 Série de TD</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="section-full" id="features">
+  <div class="section-wrapper">
+    <div class="section-eyebrow">Ce que propose la plateforme</div>
+    <h2 class="section-title">Tout ce dont tu as<br><em>besoin pour réussir</em></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">Agent IA pédagogique</div>
+        <div class="feature-desc">Un assistant intelligent spécialisé dans les modules ESC Algeria. Il connaît tes cours, tes annales et ton niveau.</div>
+        <span class="feature-badge badge-free">5 questions gratuites</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">Génération d'exposés</div>
+        <div class="feature-desc">L'IA rédige des exposés structurés et complets sur n'importe quel sujet de ton programme ESC en quelques secondes.</div>
+        <span class="feature-badge badge-free">Gratuit</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-title">Présentation Canvas IA</div>
+        <div class="feature-desc">Transforme ton exposé en une présentation visuelle professionnelle style Canva, prête à imprimer ou projeter.</div>
+        <span class="feature-badge badge-premium">Premium</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <div class="feature-title">Séries de TD</div>
+        <div class="feature-desc">L'IA génère des séries d'exercices corrigés adaptés à ton module, avec niveau de difficulté progressif.</div>
+        <span class="feature-badge badge-free">Gratuit</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📂</div>
+        <div class="feature-title">Import de fichiers</div>
+        <div class="feature-desc">Importe tes cours PDF ou images et l'IA les analyse, les résume et répond à tes questions dessus.</div>
+        <span class="feature-badge badge-free">2 imports gratuits</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">♾️</div>
+        <div class="feature-title">Questions illimitées</div>
+        <div class="feature-desc">Avec le plan Premium, pose autant de questions que tu veux, importe autant de fichiers que nécessaire, 24h/24.</div>
+        <span class="feature-badge badge-premium">Premium</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPECIALITES -->
+<div class="section-full" id="specialites">
+  <div class="section-wrapper">
+    <div class="section-eyebrow">Programme ESC Algeria</div>
+    <h2 class="section-title">Spécialités <em>&amp; Modules</em><br>couverts par l'IA</h2>
+    <p class="section-desc">L'assistant couvre l'intégralité du parcours ESC, du cycle Prépa aux spécialités de 4ème et 5ème année.</p>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-icon">📊</div>
+        <div class="spec-name">Marketing</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">📱</div>
+        <div class="spec-name">Marketing Digital</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🧾</div>
+        <div class="spec-name">Comptabilité &amp; Finance</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">💼</div>
+        <div class="spec-name">Finance d'Entreprise</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🔍</div>
+        <div class="spec-name">Audit &amp; Contrôle de Gestion</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🏦</div>
+        <div class="spec-name">Banque &amp; Monnaie</div>
+        <div class="spec-years">Master 2</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">📈</div>
+        <div class="spec-name">Algèbre &amp; Analyse</div>
+        <div class="spec-years">Cycle Prépa</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">📉</div>
+        <div class="spec-name">Micro &amp; Macroéconomie</div>
+        <div class="spec-years">Cycle Prépa</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🎲</div>
+        <div class="spec-name">Probabilités &amp; Statistiques</div>
+        <div class="spec-years">Cycle Prépa</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🗂️</div>
+        <div class="spec-name">Comptabilité Générale</div>
+        <div class="spec-years">Cycle Prépa</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🌐</div>
+        <div class="spec-name">Toutes Spécialités</div>
+        <div class="spec-years">Master 1</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">✨</div>
+        <div class="spec-name">+ Modules complémentaires</div>
+        <div class="spec-years">Tous cycles</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="section-full" id="pricing">
+  <div class="section-wrapper">
+    <div class="section-eyebrow">Tarification</div>
+    <h2 class="section-title">Choisis ton plan<br><em>et débloque tout</em></h2>
+    <p class="section-desc">Commence gratuitement, passe Premium quand tu en as besoin. Paiement sécurisé via CCP Algérie.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Gratuit</div>
+        <div class="plan-price">0 <span>DA</span></div>
+        <div class="plan-desc">Pour découvrir la plateforme</div>
+        <ul class="plan-features">
+          <li>5 questions IA par session</li>
+          <li>2 imports de fichiers</li>
+          <li>Génération d'exposés</li>
+          <li>1 série de TD par module</li>
+          <li class="no">Questions illimitées</li>
+          <li class="no">Présentation Canvas IA</li>
+          <li class="no">Imports illimités</li>
+        </ul>
+        <button class="plan-btn outline" onclick="document.getElementById('app-section').scrollIntoView({behavior:'smooth'})">Commencer gratis</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="plan-name">Premium Mensuel</div>
+        <div class="plan-price">800 <span>DA/mois</span></div>
+        <div class="plan-desc">Le plus populaire chez les étudiants</div>
+        <ul class="plan-features">
+          <li>Questions illimitées</li>
+          <li>Imports de fichiers illimités</li>
+          <li>Génération d'exposés avancés</li>
+          <li>Présentation Canvas IA</li>
+          <li>Séries de TD illimitées</li>
+          <li>Priorité de réponse IA</li>
+          <li>Accès à tous les modules</li>
+        </ul>
+        <button class="plan-btn solid" onclick="showPremiumInfo()">S'abonner maintenant</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Premium Annuel</div>
+        <div class="plan-price">6000 <span>DA/an</span></div>
+        <div class="plan-desc">Économise 3 600 DA par rapport au mensuel</div>
+        <ul class="plan-features">
+          <li>Tout le Premium mensuel</li>
+          <li>Accès toute l'année scolaire</li>
+          <li>Support prioritaire</li>
+          <li>Nouveaux modules en avant-première</li>
+          <li>Export PDF illimité</li>
+          <li>Questions illimitées</li>
+          <li>Imports illimités</li>
+        </ul>
+        <button class="plan-btn outline" onclick="showPremiumInfo()">S'abonner annuellement</button>
+      </div>
+    </div>
+
+    <!-- CCP Info -->
+    <div class="ccp-box">
+      <div class="ccp-icon">🏧</div>
+      <div>
+        <div class="ccp-title">Paiement par CCP Algérie</div>
+        <div class="ccp-details">
+          Effectuez votre virement sur le compte CCP suivant, puis envoyez la preuve de paiement :<br>
+          Numéro de compte : <span class="ccp-number">00799999004453951340</span> — Clé : <span class="ccp-number">40</span><br>
+          <span style="color:rgba(245,240,232,0.4);font-size:0.8rem;">Votre accès Premium sera activé sous 24h après confirmation du virement.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ESC Algeria</div>
+  <div class="footer-tagline">La plateforme IA des étudiants des Écoles Supérieures de Commerce d'Algérie</div>
+  <div class="footer-links">
+    <a href="#">À propos</a>
+    <a href="#">Contact</a>
+    <a href="#">Conditions d'utilisation</a>
+    <a href="#">Confidentialité</a>
+  </div>
+  <div class="footer-copy">© 2024 ESC Algeria AI Platform. Tous droits réservés.</div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     ADMIN LOGIN MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="admin-login-modal">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" onclick="closeModal('admin-login-modal')">✕</button>
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🔐</div>
+      <h3 style="font-size:1.6rem;">Espace Administrateur</h3>
+      <p style="margin-bottom:0;font-size:0.85rem;">Accès réservé — ESC Algeria Platform</p>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:0.8rem;color:rgba(245,240,232,0.5);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;">Email administrateur</label>
+      <input id="admin-email-input" type="email" placeholder="votre@email.com"
+        style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:13px 16px;color:var(--cream);font-size:0.95rem;outline:none;transition:border-color 0.2s;"
+        onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--glass-border)'"
+        onkeydown="if(event.key==='Enter')adminLogin()">
+    </div>
+    <div style="margin-bottom:20px;">
+      <label style="font-size:0.8rem;color:rgba(245,240,232,0.5);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;">Mot de passe</label>
+      <div style="position:relative;">
+        <input id="admin-pass-input" type="password" placeholder="••••••••"
+          style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:13px 16px;color:var(--cream);font-size:0.95rem;outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--glass-border)'"
+          onkeydown="if(event.key==='Enter')adminLogin()">
+        <button onclick="togglePassVis()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(245,240,232,0.4);cursor:pointer;font-size:1rem;">👁</button>
+      </div>
+    </div>
+    <div id="admin-login-error" style="display:none;background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);border-radius:6px;padding:10px 14px;font-size:0.85rem;color:#ff6b6b;margin-bottom:14px;">
+      ❌ Email ou mot de passe incorrect.
+    </div>
+    <button onclick="adminLogin()" style="width:100%;background:var(--gold);color:var(--navy);border:none;padding:14px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">
+      Se connecter →
+    </button>
+    <p style="text-align:center;font-size:0.75rem;color:rgba(245,240,232,0.25);margin-top:16px;">Accès sécurisé — ESC Algeria © 2024</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN DASHBOARD (FULL SCREEN)
+══════════════════════════════════════ -->
+<div id="admin-dashboard" style="display:none;position:fixed;inset:0;z-index:300;background:var(--navy);overflow-y:auto;">
+
+  <!-- Admin Nav -->
+  <div style="background:rgba(10,22,40,0.95);border-bottom:1px solid var(--glass-border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gold);">⚙ ESC Algeria <span style="color:var(--cream);font-weight:400;font-size:1rem;">Admin</span></div>
+      <span style="background:rgba(46,204,113,0.15);border:1px solid rgba(46,204,113,0.3);color:var(--green);padding:3px 10px;border-radius:20px;font-size:0.72rem;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1px;">● EN LIGNE</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span style="font-size:0.82rem;color:rgba(245,240,232,0.5);">heebuchhhmoh@icloud.com</span>
+      <button onclick="adminLogout()" style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#ff6b6b;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600;transition:all 0.2s;" onmouseover="this.style.background='rgba(231,76,60,0.2)'" onmouseout="this.style.background='rgba(231,76,60,0.1)'">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Admin Tabs -->
+  <div style="padding:0 32px;border-bottom:1px solid var(--glass-border);display:flex;gap:0;">
+    <button class="admin-tab active" id="tab-overview" onclick="switchAdminTab('overview')">📊 Vue d'ensemble</button>
+    <button class="admin-tab" id="tab-users" onclick="switchAdminTab('users')">👥 Utilisateurs</button>
+    <button class="admin-tab" id="tab-premium" onclick="switchAdminTab('premium')">💎 Paiements Premium</button>
+    <button class="admin-tab" id="tab-content" onclick="switchAdminTab('content')">📚 Contenu</button>
+    <button class="admin-tab" id="tab-settings" onclick="switchAdminTab('settings')">⚙ Paramètres</button>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div style="padding:32px;max-width:1400px;margin:0 auto;">
+
+    <!-- ── TAB: OVERVIEW ── -->
+    <div id="admin-overview" class="admin-panel">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:8px;">Tableau de bord</h2>
+      <p style="color:rgba(245,240,232,0.5);font-size:0.875rem;margin-bottom:28px;">Bienvenue, administrateur. Voici un aperçu en temps réel de la plateforme.</p>
+
+      <!-- KPI Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px;">
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-value" id="kpi-users">247</div>
+          <div class="kpi-label">Étudiants inscrits</div>
+          <div class="kpi-trend">↑ +12 cette semaine</div>
+        </div>
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">💎</div>
+          <div class="kpi-value" id="kpi-premium">38</div>
+          <div class="kpi-label">Abonnés Premium</div>
+          <div class="kpi-trend">↑ +5 ce mois</div>
+        </div>
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">💬</div>
+          <div class="kpi-value">1 842</div>
+          <div class="kpi-label">Questions posées</div>
+          <div class="kpi-trend">↑ +203 aujourd'hui</div>
+        </div>
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-value">30 400 <span style="font-size:1rem;">DA</span></div>
+          <div class="kpi-label">Revenus ce mois</div>
+          <div class="kpi-trend">↑ +4 000 DA vs mois dernier</div>
+        </div>
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">📝</div>
+          <div class="kpi-value">312</div>
+          <div class="kpi-label">Exposés générés</div>
+          <div class="kpi-trend">depuis le lancement</div>
+        </div>
+        <div class="admin-kpi-card">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-value">589</div>
+          <div class="kpi-label">Séries de TD</div>
+          <div class="kpi-trend">depuis le lancement</div>
+        </div>
+      </div>
+
+      <!-- Pending Payments Alert -->
+      <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:20px 24px;margin-bottom:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);margin-bottom:4px;">⏳ Paiements en attente de validation</div>
+            <div style="font-size:0.85rem;color:rgba(245,240,232,0.6);">3 étudiants ont envoyé leur preuve de paiement CCP — à activer manuellement.</div>
+          </div>
+          <button onclick="switchAdminTab('premium')" class="admin-btn-gold">Voir les paiements →</button>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:16px;">Activité récente</h3>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:rgba(255,255,255,0.04);">
+              <th style="padding:12px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,0.4);">Étudiant</th>
+              <th style="padding:12px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,0.4);">Action</th>
+              <th style="padding:12px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,0.4);">Module</th>
+              <th style="padding:12px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,0.4);">Heure</th>
+            </tr>
+          </thead>
+          <tbody id="activity-table">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── TAB: USERS ── -->
+    <div id="admin-users" class="admin-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:6px;">Gestion des utilisateurs</h2>
+          <p style="color:rgba(245,240,232,0.5);font-size:0.875rem;">Consultez, activez ou désactivez les comptes étudiants.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="user-search" type="text" placeholder="🔍 Rechercher un étudiant..." onkeyup="filterUsers()"
+            style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:10px 16px;color:var(--cream);font-size:0.875rem;outline:none;width:240px;">
+          <button onclick="addUserModal()" class="admin-btn-gold">+ Ajouter étudiant</button>
+        </div>
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;" id="users-table">
+          <thead>
+            <tr style="background:rgba(255,255,255,0.04);">
+              <th class="th-admin">Nom</th>
+              <th class="th-admin">Email</th>
+              <th class="th-admin">Année</th>
+              <th class="th-admin">Plan</th>
+              <th class="th-admin">Questions</th>
+              <th class="th-admin">Statut</th>
+              <th class="th-admin">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── TAB: PREMIUM ── -->
+    <div id="admin-premium" class="admin-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:6px;">Paiements & Premium</h2>
+          <p style="color:rgba(245,240,232,0.5);font-size:0.875rem;">Validez les virements CCP et activez les accès Premium.</p>
+        </div>
+        <div class="admin-kpi-card" style="min-width:180px;">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-value">30 400 DA</div>
+          <div class="kpi-label">Total encaissé</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;color:var(--gold);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;">⏳ En attente de validation</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;" id="pending-payments">
+      </div>
+
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;color:rgba(245,240,232,0.5);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;">✅ Paiements validés</h3>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="background:rgba(255,255,255,0.04);">
+              <th class="th-admin">Étudiant</th>
+              <th class="th-admin">Montant</th>
+              <th class="th-admin">Plan</th>
+              <th class="th-admin">Date validé</th>
+              <th class="th-admin">Expire</th>
+              <th class="th-admin">Statut</th>
+            </tr>
+          </thead>
+          <tbody id="payments-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── TAB: CONTENT ── -->
+    <div id="admin-content" class="admin-panel" style="display:none;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:8px;">Gestion du contenu</h2>
+      <p style="color:rgba(245,240,232,0.5);font-size:0.875rem;margin-bottom:28px;">Modifiez les modules, ajoutez des ressources, gérez les années.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📘</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Modules Prépa</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:16px;">6 modules actifs (Algèbre, Analyse, Micro, Macro, Compta, Stat)</div>
+          <button class="admin-btn-outline" onclick="editModules('prepa')">Modifier les modules</button>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📙</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Modules Master 1</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:16px;">6 modules actifs</div>
+          <button class="admin-btn-outline" onclick="editModules('m1')">Modifier les modules</button>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">🎓</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Spécialités Master 2</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:16px;">6 spécialités configurées</div>
+          <button class="admin-btn-outline" onclick="editModules('m2')">Modifier les spécialités</button>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">💬</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Limite questions gratuites</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:12px;">Actuellement : <strong style="color:var(--gold);" id="free-q-display">5</strong> questions</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="free-q-input" type="number" value="5" min="1" max="20"
+              style="width:70px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:6px;padding:8px;color:var(--cream);font-size:0.9rem;outline:none;text-align:center;">
+            <button onclick="updateFreeQuota()" class="admin-btn-gold" style="padding:8px 14px;font-size:0.8rem;">Sauver</button>
+          </div>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">📢</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Message d'annonce</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:12px;">Afficher un bandeau sur le site</div>
+          <textarea id="announce-text" rows="2" placeholder="Ex: Maintenance prévue le 15/01..."
+            style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:6px;padding:8px;color:var(--cream);font-size:0.82rem;outline:none;resize:none;margin-bottom:8px;"></textarea>
+          <button onclick="saveAnnouncement()" class="admin-btn-gold" style="padding:8px 14px;font-size:0.8rem;">Publier</button>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;">
+          <div style="font-size:1.5rem;margin-bottom:10px;">💵</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;">Prix Premium</div>
+          <div style="font-size:0.85rem;color:rgba(245,240,232,0.5);margin-bottom:12px;">Mensuel / Annuel (DA)</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <input id="price-monthly" type="number" value="800" style="width:90px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:6px;padding:8px;color:var(--cream);font-size:0.9rem;outline:none;text-align:center;">
+            <input id="price-annual" type="number" value="6000" style="width:90px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:6px;padding:8px;color:var(--cream);font-size:0.9rem;outline:none;text-align:center;">
+            <button onclick="updatePrices()" class="admin-btn-gold" style="padding:8px 14px;font-size:0.8rem;">Sauver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: SETTINGS ── -->
+    <div id="admin-settings" class="admin-panel" style="display:none;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin-bottom:8px;">Paramètres du compte admin</h2>
+      <p style="color:rgba(245,240,232,0.5);font-size:0.875rem;margin-bottom:28px;">Gérez vos accès et informations d'administrateur.</p>
+      <div style="max-width:480px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:28px;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--glass-border);">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">A</div>
+          <div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);">Administrateur Principal</div>
+            <div style="font-size:0.85rem;color:var(--gold);">heebuchhhmoh@icloud.com</div>
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:0.8rem;color:rgba(245,240,232,0.5);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;">Nouveau mot de passe</label>
+          <input type="password" id="new-pass" placeholder="••••••••"
+            style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:0.8rem;color:rgba(245,240,232,0.5);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;">Confirmer mot de passe</label>
+          <input type="password" id="confirm-pass" placeholder="••••••••"
+            style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+        </div>
+        <button onclick="changeAdminPass()" class="admin-btn-gold" style="width:100%;padding:13px;">Changer le mot de passe</button>
+        <div id="pass-change-msg" style="display:none;margin-top:12px;text-align:center;font-size:0.85rem;color:var(--green);">✅ Mot de passe mis à jour !</div>
+      </div>
+    </div>
+
+  </div><!-- /padding wrapper -->
+</div><!-- /admin dashboard -->
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="add-user-modal">
+  <div class="modal" style="max-width:440px;">
+    <button class="modal-close" onclick="closeModal('add-user-modal')">✕</button>
+    <h3>👤 Ajouter un étudiant</h3>
+    <p>Créez un compte étudiant et définissez son plan.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+      <input id="new-user-name" type="text" placeholder="Nom complet"
+        style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+      <input id="new-user-email" type="email" placeholder="Email"
+        style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+      <select id="new-user-year"
+        style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+        <option>Prépa 1ère année</option><option>Prépa 2ème année</option>
+        <option>Master 1</option><option>Master 2 — Spécialité 1</option><option>Master 2 — Spécialité 2</option>
+      </select>
+      <select id="new-user-plan"
+        style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+        <option value="free">Gratuit</option>
+        <option value="premium_monthly">Premium Mensuel</option>
+        <option value="premium_annual">Premium Annuel</option>
+      </select>
+    </div>
+    <button onclick="saveNewUser()" class="plan-btn solid" style="width:100%;">Créer le compte</button>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div id="announce-banner" style="display:none;background:var(--gold);color:var(--navy);text-align:center;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.9rem;position:relative;z-index:99;">
+  <span id="announce-banner-text"></span>
+  <button onclick="document.getElementById('announce-banner').style.display='none'" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--navy);">✕</button>
+</div>
+
+<!-- MODAL EXPOSÉ -->
+<div class="modal-overlay" id="expose-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('expose-modal')">✕</button>
+    <h3>📝 Générer un Exposé</h3>
+    <p>L'IA rédige un exposé structuré sur le sujet de ton choix — <strong style="color:var(--green);">gratuit</strong>.</p>
+    <div style="margin-bottom:16px;">
+      <label style="font-size:0.85rem;color:rgba(245,240,232,0.6);display:block;margin-bottom:6px;">Sujet de l'exposé</label>
+      <input id="expose-topic" type="text" placeholder="Ex: La politique monétaire en Algérie"
+        style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+    </div>
+    <div style="margin-bottom:20px;">
+      <label style="font-size:0.85rem;color:rgba(245,240,232,0.6);display:block;margin-bottom:6px;">Format de sortie</label>
+      <div style="display:flex;gap:10px;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.875rem;">
+          <input type="radio" name="expose-format" value="text" checked style="accent-color:var(--gold);"> Texte (gratuit)
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.875rem;">
+          <input type="radio" name="expose-format" value="canvas"> Présentation Canvas (Premium)
+        </label>
+      </div>
+    </div>
+    <button class="plan-btn solid" style="width:100%;" onclick="generateExpose()">Générer l'exposé →</button>
+    <div id="expose-output" style="margin-top:20px;display:none;">
+      <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:16px;max-height:300px;overflow-y:auto;">
+        <div id="expose-text" style="font-size:0.875rem;line-height:1.8;color:rgba(245,240,232,0.85);"></div>
+      </div>
+    </div>
+    <div class="loading-overlay" id="expose-loading">
+      <div class="spinner"></div>
+      <span>Rédaction de l'exposé en cours...</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TD -->
+<div class="modal-overlay" id="td-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('td-modal')">✕</button>
+    <h3>📋 Générer une Série de TD</h3>
+    <p>L'IA crée des exercices corrigés adaptés à ton module — <strong style="color:var(--green);">gratuit</strong>.</p>
+    <div style="margin-bottom:16px;">
+      <label style="font-size:0.85rem;color:rgba(245,240,232,0.6);display:block;margin-bottom:6px;">Thème des exercices</label>
+      <input id="td-topic" type="text" placeholder="Ex: Calcul des probabilités conditionnelles"
+        style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+    </div>
+    <div style="margin-bottom:20px;">
+      <label style="font-size:0.85rem;color:rgba(245,240,232,0.6);display:block;margin-bottom:6px;">Nombre d'exercices</label>
+      <select id="td-count"
+        style="width:100%;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:8px;padding:12px;color:var(--cream);font-size:0.9rem;outline:none;">
+        <option value="3">3 exercices</option>
+        <option value="5" selected>5 exercices</option>
+        <option value="8">8 exercices</option>
+      </select>
+    </div>
+    <button class="plan-btn solid" style="width:100%;" onclick="generateTD()">Générer la série →</button>
+    <div id="td-output" style="margin-top:20px;display:none;">
+      <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:16px;max-height:300px;overflow-y:auto;">
+        <div id="td-text" style="font-size:0.875rem;line-height:1.8;color:rgba(245,240,232,0.85);"></div>
+      </div>
+    </div>
+    <div class="loading-overlay" id="td-loading">
+      <div class="spinner"></div>
+      <span>Génération des exercices en cours...</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ────────── 3D HERO CANVAS ──────────
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const GOLD = '#C9A84C', BLUE = '#1E3A5F', WHITE = 'rgba(245,240,232,0.6)';
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.z = Math.random() * 1000 + 200;
+      this.vz = -(Math.random() * 1.5 + 0.3);
+      this.size = Math.random() * 2 + 0.5;
+      this.color = Math.random() > 0.85 ? GOLD : WHITE;
+      this.opacity = Math.random() * 0.6 + 0.1;
+    }
+    update() {
+      this.z += this.vz;
+      if (this.z < 10) this.reset();
+    }
+    draw() {
+      const scale = 800 / this.z;
+      const sx = (this.x - W/2) * scale + W/2;
+      const sy = (this.y - H/2) * scale + H/2;
+      const r = this.size * scale;
+      if (sx < -50 || sx > W+50 || sy < -50 || sy > H+50) { this.reset(); return; }
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI*2);
+      ctx.fillStyle = this.color.replace(')', `,${this.opacity})`).replace('rgb', 'rgba').replace('rgba(rgba(','rgba(');
+      if (this.color === GOLD) {
+        ctx.shadowBlur = 8; ctx.shadowColor = GOLD;
+      } else { ctx.shadowBlur = 0; }
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 200; i++) particles.push(new Particle());
+
+  // Orb geometry
+  let orbAngle = 0;
+  function drawOrb() {
+    const cx = W/2, cy = H/2 - 20;
+    const R = Math.min(W,H) * 0.18;
+    orbAngle += 0.005;
+
+    // Outer glow
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R*1.8);
+    grad.addColorStop(0, 'rgba(201,168,76,0.06)');
+    grad.addColorStop(0.5, 'rgba(30,58,95,0.08)');
+    grad.addColorStop(1, 'rgba(10,22,40,0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, R*1.8, 0, Math.PI*2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Ring 1
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(orbAngle);
+    ctx.scale(1, 0.35);
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(201,168,76,0.3)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    // Ring 2
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-orbAngle * 0.7 + 1.2);
+    ctx.scale(0.35, 1);
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 0.9, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(201,168,76,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Core sphere
+    const sg = ctx.createRadialGradient(cx - R*0.25, cy - R*0.2, 0, cx, cy, R*0.8);
+    sg.addColorStop(0, 'rgba(201,168,76,0.25)');
+    sg.addColorStop(0.4, 'rgba(30,58,95,0.3)');
+    sg.addColorStop(1, 'rgba(10,22,40,0.6)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, R*0.7, 0, Math.PI*2);
+    ctx.fillStyle = sg;
+    ctx.fill();
+
+    // Constellation dots on orb
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI*2 + orbAngle;
+      const px = cx + Math.cos(a) * R * 0.68;
+      const py = cy + Math.sin(a) * R * 0.68 * 0.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 2, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(201,168,76,0.6)';
+      ctx.shadowBlur = 6; ctx.shadowColor = GOLD;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, 'rgba(10,22,40,1)');
+    bg.addColorStop(0.5, 'rgba(15,28,50,1)');
+    bg.addColorStop(1, 'rgba(10,22,40,1)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    drawOrb();
+    particles.forEach(p => { p.update(); p.draw(); });
+    animId = requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ────────── APP STATE ──────────
+let currentStep = 1;
+let selectedYear = '';
+let selectedModule = '';
+let questionsUsed = 0;
+let filesUsed = 0;
+const MAX_FREE_Q = 5;
+const MAX_FREE_FILES = 2;
+
+const modulesByYear = {
+  'Prépa 1ère année': [
+    {icon:'➕',name:'Algèbre'},{icon:'∫',name:'Analyse'},{icon:'📊',name:'Microéconomie'},
+    {icon:'📈',name:'Macroéconomie'},{icon:'🧾',name:'Comptabilité'},{icon:'🎲',name:'Probabilités & Stat'}
+  ],
+  'Prépa 2ème année': [
+    {icon:'➕',name:'Algèbre avancée'},{icon:'∫',name:'Analyse avancée'},{icon:'📊',name:'Microéconomie II'},
+    {icon:'📈',name:'Macroéconomie II'},{icon:'🧾',name:'Comptabilité II'},{icon:'🎲',name:'Probabilités & Stat II'}
+  ],
+  'Master 1': [
+    {icon:'📊',name:'Marketing fondamental'},{icon:'💼',name:'Finance d\'entreprise'},
+    {icon:'🧾',name:'Comptabilité analytique'},{icon:'🔍',name:'Contrôle de gestion'},
+    {icon:'🏦',name:'Banque & Crédit'},{icon:'📋',name:'Droit commercial'}
+  ],
+  'Master 2 — Spécialité 1': [
+    {icon:'📊',name:'Marketing stratégique'},{icon:'📱',name:'Marketing Digital'},
+    {icon:'💼',name:'Finance d\'entreprise avancée'},{icon:'🧾',name:'Comptabilité & Finance'},
+    {icon:'🔍',name:'Audit & Contrôle de Gestion'},{icon:'🏦',name:'Banque & Monnaie'}
+  ],
+  'Master 2 — Spécialité 2': [
+    {icon:'📊',name:'Marketing opérationnel'},{icon:'📱',name:'E-commerce & SEO'},
+    {icon:'💼',name:'Gestion de portefeuille'},{icon:'🧾',name:'Audit financier'},
+    {icon:'🔍',name:'Tableau de bord & KPI'},{icon:'🏦',name:'Politique monétaire'}
+  ]
+};
+
+function selectYear(el, year) {
+  document.querySelectorAll('#step1 .select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedYear = year;
+  const btn = document.getElementById('next1-btn');
+  btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+}
+
+function selectModule(el, modName) {
+  document.querySelectorAll('#step2 .select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedModule = modName;
+  const btn = document.getElementById('next2-btn');
+  btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+}
+
+function goToStep(step) {
+  document.querySelectorAll('.step-content').forEach(c => c.style.display = 'none');
+  document.getElementById('step' + step).style.display = 'block';
+  currentStep = step;
+
+  ['step1-circle','step2-circle','step3-circle'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'step-circle';
+    if (i + 1 < step) el.classList.add('done');
+    else if (i + 1 === step) el.classList.add('active');
+  });
+  ['line-1-2','line-2-3'].forEach((id, i) => {
+    document.getElementById(id).className = 'step-line' + (step > i+2 ? ' done' : '');
+  });
+
+  if (step === 2) renderModules();
+  if (step === 3) {
+    document.getElementById('chat-context-label').textContent = selectedYear + ' — ' + selectedModule;
+    document.getElementById('ia-module-name').textContent = selectedModule;
+    questionsUsed = 0; filesUsed = 0;
+    updateQuota();
+    document.getElementById('chat-zone').innerHTML = `
+      <div class="msg">
+        <div class="msg-avatar">IA</div>
+        <div class="msg-bubble">Bonjour ! Je suis ton assistant spécialisé ESC Algeria. Pose-moi tes questions sur <strong>${selectedModule}</strong> — je suis là pour t'aider à comprendre, réviser et progresser. 🎓</div>
+      </div>`;
+    document.getElementById('upgrade-prompt').classList.remove('show');
+    resetFileButtons();
+  }
+}
+
+function renderModules() {
+  const grid = document.getElementById('module-grid');
+  const mods = modulesByYear[selectedYear] || [];
+  grid.innerHTML = mods.map(m =>
+    `<div class="select-card" onclick="selectModule(this,'${m.name}')">
+      <div class="card-icon">${m.icon}</div>
+      <div class="card-name">${m.name}</div>
+    </div>`
+  ).join('');
+  selectedModule = '';
+  const btn = document.getElementById('next2-btn');
+  btn.disabled = true; btn.style.opacity = '0.4'; btn.style.cursor = 'not-allowed';
+}
+
+function updateQuota() {
+  for (let i = 1; i <= 5; i++) {
+    const d = document.getElementById('q' + i);
+    if (d) d.className = 'quota-dot' + (i <= questionsUsed ? ' used' : '');
+  }
+  if (questionsUsed >= MAX_FREE_Q) {
+    document.getElementById('upgrade-prompt').classList.add('show');
+    document.getElementById('chat-input').disabled = true;
+    document.querySelector('.send-btn').disabled = true;
+  }
+}
+
+function resetFileButtons() {
+  for (let i = 1; i <= 2; i++) {
+    const lbl = document.getElementById('file' + i + '-label');
+    if (lbl) { lbl.style.opacity = '1'; lbl.style.cursor = 'pointer'; }
+  }
+}
+
+function handleFileUpload(num, input) {
+  if (filesUsed >= MAX_FREE_FILES) {
+    alert('Vous avez utilisé vos 2 imports gratuits. Passez en Premium pour importer plus de fichiers.');
+    input.value = '';
+    return;
+  }
+  if (input.files[0]) {
+    filesUsed++;
+    const lbl = document.getElementById('file' + num + '-label');
+    lbl.querySelector ? null : null;
+    lbl.innerHTML = `✅ ${input.files[0].name.substring(0,20)}... <input type="file" id="file${num}-input" style="display:none;" onchange="handleFileUpload(${num},this)">`;
+    if (filesUsed >= MAX_FREE_FILES) {
+      for (let i = 1; i <= 2; i++) {
+        const l = document.getElementById('file' + i + '-label');
+        if (l && !l.textContent.includes('✅')) { l.style.opacity = '0.3'; l.style.cursor = 'not-allowed'; }
+      }
+    }
+    appendMsg('user', `📎 Fichier importé : ${input.files[0].name}`);
+    appendMsg('ia', `J'ai bien reçu ton fichier **${input.files[0].name}**. Je suis prêt à l'analyser et répondre à tes questions dessus en lien avec le module **${selectedModule}**. Pose ta question !`);
+  }
+}
+
+function handleEnter(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function appendMsg(type, text) {
+  const zone = document.getElementById('chat-zone');
+  const isIA = type === 'ia';
+  const div = document.createElement('div');
+  div.className = 'msg' + (isIA ? '' : ' user');
+  div.innerHTML = `<div class="msg-avatar">${isIA ? 'IA' : 'Moi'}</div>
+    <div class="msg-bubble">${text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>`;
+  zone.appendChild(div);
+  zone.scrollTop = zone.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const q = input.value.trim();
+  if (!q || questionsUsed >= MAX_FREE_Q) return;
+  input.value = '';
+  appendMsg('user', q);
+  questionsUsed++;
+  updateQuota();
+
+  const loading = document.getElementById('loading-indicator');
+  loading.classList.add('show');
+
+  const systemPrompt = `Tu es un assistant pédagogique expert en ${selectedModule} pour les étudiants des Écoles Supérieures de Commerce en Algérie (ESC). 
+L'étudiant est en ${selectedYear}. Réponds en français, de façon claire, structurée et pédagogique. 
+Utilise des exemples concrets du contexte algérien quand c'est pertinent. 
+Si c'est un problème de math ou de compta, montre les étapes de résolution.
+Reste concis mais complet. Utilise des emojis avec modération pour aider la lisibilité.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: q }]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Désolé, je n\'ai pas pu traiter ta question.';
+    loading.classList.remove('show');
+    appendMsg('ia', reply);
+  } catch (e) {
+    loading.classList.remove('show');
+    appendMsg('ia', 'Une erreur est survenue. Vérifie ta connexion et réessaie.');
+  }
+}
+
+function openExposeModal() { document.getElementById('expose-modal').classList.add('open'); }
+function openTDModal() { document.getElementById('td-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+async function generateExpose() {
+  const topic = document.getElementById('expose-topic').value.trim();
+  if (!topic) { alert('Saisis un sujet d\'exposé.'); return; }
+  const format = document.querySelector('input[name="expose-format"]:checked')?.value;
+  if (format === 'canvas') {
+    alert('La présentation Canvas nécessite le plan Premium. Effectuez votre paiement CCP et contactez-nous pour l\'activation.');
+    return;
+  }
+  document.getElementById('expose-loading').classList.add('show');
+  document.getElementById('expose-output').style.display = 'none';
+
+  const prompt = `Rédige un exposé complet et structuré sur le sujet suivant pour un étudiant ESC Algérie en ${selectedYear || 'cycle ESC'} : "${topic}".
+  Structure : Introduction, 2-3 parties principales avec sous-parties, Conclusion.
+  Langue : Français. Style : académique mais accessible. Longueur : environ 600-800 mots.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content?.map(b => b.text || '').join('') || 'Erreur lors de la génération.';
+    document.getElementById('expose-loading').classList.remove('show');
+    document.getElementById('expose-output').style.display = 'block';
+    document.getElementById('expose-text').innerHTML = text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  } catch (e) {
+    document.getElementById('expose-loading').classList.remove('show');
+    document.getElementById('expose-text').textContent = 'Erreur réseau. Réessaie.';
+    document.getElementById('expose-output').style.display = 'block';
+  }
+}
+
+async function generateTD() {
+  const topic = document.getElementById('td-topic').value.trim();
+  const count = document.getElementById('td-count').value;
+  if (!topic) { alert('Saisis un thème pour les exercices.'); return; }
+  document.getElementById('td-loading').classList.add('show');
+  document.getElementById('td-output').style.display = 'none';
+
+  const prompt = `Génère une série de ${count} exercices de TD sur le thème "${topic}" pour un étudiant ESC Algérie en ${selectedModule || 'études commerciales'}.
+  Pour chaque exercice : énoncé clair, données numériques si pertinent, et correction détaillée.
+  Numérote chaque exercice. Varie les niveaux de difficulté (facile, moyen, avancé).
+  Langue : Français.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+    });
+    const data = await res.json();
+    const text = data.content?.map(b => b.text || '').join('') || 'Erreur.';
+    document.getElementById('td-loading').classList.remove('show');
+    document.getElementById('td-output').style.display = 'block';
+    document.getElementById('td-text').innerHTML = text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  } catch (e) {
+    document.getElementById('td-loading').classList.remove('show');
+    document.getElementById('td-text').textContent = 'Erreur réseau.';
+    document.getElementById('td-output').style.display = 'block';
+  }
+}
+
+function showPremiumInfo() {
+  document.getElementById('pricing').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    const box = document.querySelector('.ccp-box');
+    box.style.animation = 'none';
+    box.style.boxShadow = '0 0 0 3px rgba(201,168,76,0.4)';
+    setTimeout(() => { box.style.boxShadow = ''; }, 2000);
+  }, 800);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+
+const ADMIN_EMAIL = 'heebuchhhmoh@icloud.com';
+let ADMIN_PASSWORD = 'ESCadmin2024!'; // mot de passe par défaut modifiable
+
+function openAdminLogin() {
+  document.getElementById('admin-login-modal').classList.add('open');
+  document.getElementById('admin-login-error').style.display = 'none';
+  document.getElementById('admin-email-input').value = '';
+  document.getElementById('admin-pass-input').value = '';
+}
+
+function togglePassVis() {
+  const inp = document.getElementById('admin-pass-input');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function adminLogin() {
+  const email = document.getElementById('admin-email-input').value.trim();
+  const pass = document.getElementById('admin-pass-input').value;
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+    closeModal('admin-login-modal');
+    document.getElementById('admin-dashboard').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    initAdminDashboard();
+  } else {
+    document.getElementById('admin-login-error').style.display = 'block';
+    document.getElementById('admin-pass-input').value = '';
+  }
+}
+
+function adminLogout() {
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('admin-' + tab).style.display = 'block';
+}
+
+// ── Mock data ──
+let adminUsers = [
+  {id:1, name:'Amira Benali', email:'amira.b@email.dz', year:'Prépa 2ème année', plan:'premium_monthly', questions:42, active:true},
+  {id:2, name:'Youcef Hamdani', email:'y.hamdani@email.dz', year:'Master 1', plan:'free', questions:5, active:true},
+  {id:3, name:'Sara Meziane', email:'sara.m@email.dz', year:'Master 2 — Spécialité 1', plan:'premium_annual', questions:118, active:true},
+  {id:4, name:'Karim Bouzid', email:'k.bouzid@email.dz', year:'Prépa 1ère année', plan:'free', questions:3, active:false},
+  {id:5, name:'Nadia Ouali', email:'n.ouali@email.dz', year:'Master 2 — Spécialité 2', plan:'premium_monthly', questions:67, active:true},
+  {id:6, name:'Mohamed Ait Ali', email:'m.aitali@email.dz', year:'Master 1', plan:'free', questions:5, active:true},
+];
+
+let pendingPayments = [
+  {id:101, name:'Lina Cherif', email:'lina.c@email.dz', plan:'Premium Mensuel', amount:'800 DA', date:'10/06/2024', proof:'Reçu CCP envoyé par email'},
+  {id:102, name:'Anes Benkhelifa', email:'anes.b@email.dz', plan:'Premium Annuel', amount:'6 000 DA', date:'09/06/2024', proof:'Reçu CCP envoyé par email'},
+  {id:103, name:'Rania Hamadi', email:'rania.h@email.dz', plan:'Premium Mensuel', amount:'800 DA', date:'08/06/2024', proof:'Reçu CCP envoyé par email'},
+];
+
+let validatedPayments = [
+  {name:'Amira Benali', amount:'800 DA', plan:'Mensuel', validated:'01/06/2024', expires:'01/07/2024'},
+  {name:'Sara Meziane', amount:'6 000 DA', plan:'Annuel', validated:'15/03/2024', expires:'15/03/2025'},
+  {name:'Nadia Ouali', amount:'800 DA', plan:'Mensuel', validated:'05/06/2024', expires:'05/07/2024'},
+];
+
+const recentActivity = [
+  {name:'Amira Benali', action:'Question posée', module:'Marketing stratégique', time:'Il y a 3 min'},
+  {name:'Youcef Hamdani', action:'Exposé généré', module:'Macroéconomie II', time:'Il y a 11 min'},
+  {name:'Sara Meziane', action:'Série de TD', module:'Audit financier', time:'Il y a 18 min'},
+  {name:'Karim Bouzid', action:'Question posée', module:'Algèbre', time:'Il y a 25 min'},
+  {name:'Nadia Ouali', action:'Fichier importé', module:'Finance d\'entreprise', time:'Il y a 32 min'},
+  {name:'Mohamed Ait Ali', action:'Question posée', module:'Probabilités & Stat', time:'Il y a 48 min'},
+];
+
+function initAdminDashboard() {
+  renderActivityTable();
+  renderUsersTable(adminUsers);
+  renderPendingPayments();
+  renderValidatedPayments();
+}
+
+function renderActivityTable() {
+  const tbody = document.getElementById('activity-table');
+  if (!tbody) return;
+  tbody.innerHTML = recentActivity.map(r => `
+    <tr>
+      <td class="td-admin">${r.name}</td>
+      <td class="td-admin"><span style="color:var(--gold);">${r.action}</span></td>
+      <td class="td-admin">${r.module}</td>
+      <td class="td-admin" style="color:rgba(245,240,232,0.4);font-size:0.8rem;">${r.time}</td>
+    </tr>`).join('');
+}
+
+function renderUsersTable(list) {
+  const tbody = document.getElementById('users-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = list.map(u => `
+    <tr>
+      <td class="td-admin" style="font-weight:600;">${u.name}</td>
+      <td class="td-admin" style="color:rgba(245,240,232,0.6);">${u.email}</td>
+      <td class="td-admin" style="font-size:0.82rem;">${u.year}</td>
+      <td class="td-admin"><span class="${u.plan==='free'?'badge-plan-free':'badge-plan-premium'}">${u.plan==='free'?'Gratuit':u.plan==='premium_monthly'?'Premium Mensuel':'Premium Annuel'}</span></td>
+      <td class="td-admin">${u.questions}</td>
+      <td class="td-admin"><span class="${u.active?'badge-status-active':'badge-status-disabled'}">${u.active?'Actif':'Désactivé'}</span></td>
+      <td class="td-admin">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button onclick="toggleUserStatus(${u.id})" style="background:${u.active?'rgba(231,76,60,0.1)':'rgba(46,204,113,0.1)'};border:1px solid ${u.active?'rgba(231,76,60,0.3)':'rgba(46,204,113,0.3)'};color:${u.active?'#ff6b6b':'var(--green)'};padding:4px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;font-family:'Space Grotesk',sans-serif;font-weight:600;">${u.active?'Désactiver':'Activer'}</button>
+          <button onclick="upgradePlan(${u.id})" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;font-family:'Space Grotesk',sans-serif;font-weight:600;">💎 Premium</button>
+          <button onclick="deleteUser(${u.id})" style="background:rgba(231,76,60,0.06);border:1px solid rgba(231,76,60,0.2);color:rgba(231,76,60,0.7);padding:4px 8px;border-radius:4px;cursor:pointer;font-size:0.75rem;">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filterUsers() {
+  const q = document.getElementById('user-search').value.toLowerCase();
+  const filtered = adminUsers.filter(u => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+  renderUsersTable(filtered);
+}
+
+function toggleUserStatus(id) {
+  const u = adminUsers.find(x => x.id === id);
+  if (u) { u.active = !u.active; renderUsersTable(adminUsers); showToast(u.active ? `✅ ${u.name} activé` : `🚫 ${u.name} désactivé`); }
+}
+
+function upgradePlan(id) {
+  const u = adminUsers.find(x => x.id === id);
+  if (u) {
+    u.plan = 'premium_monthly';
+    renderUsersTable(adminUsers);
+    showToast(`💎 ${u.name} passé en Premium !`);
+  }
+}
+
+function deleteUser(id) {
+  if (!confirm('Supprimer cet utilisateur ?')) return;
+  const idx = adminUsers.findIndex(x => x.id === id);
+  if (idx > -1) { const name = adminUsers[idx].name; adminUsers.splice(idx,1); renderUsersTable(adminUsers); showToast(`🗑 ${name} supprimé`); }
+}
+
+function renderPendingPayments() {
+  const container = document.getElementById('pending-payments');
+  if (!container) return;
+  if (pendingPayments.length === 0) {
+    container.innerHTML = '<div style="color:rgba(245,240,232,0.4);font-size:0.875rem;padding:16px 0;">Aucun paiement en attente.</div>';
+    return;
+  }
+  container.innerHTML = pendingPayments.map(p => `
+    <div class="payment-pending-card">
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:3px;">${p.name} <span style="font-weight:400;color:rgba(245,240,232,0.5);font-size:0.85rem;">${p.email}</span></div>
+        <div style="font-size:0.82rem;color:rgba(245,240,232,0.5);">${p.plan} — <strong style="color:var(--gold);">${p.amount}</strong> — Reçu le ${p.date}</div>
+        <div style="font-size:0.78rem;color:rgba(245,240,232,0.35);margin-top:2px;">${p.proof}</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="validatePayment(${p.id})" class="admin-btn-gold">✅ Valider & Activer</button>
+        <button onclick="rejectPayment(${p.id})" style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#ff6b6b;padding:10px 14px;border-radius:6px;cursor:pointer;font-size:0.82rem;font-family:'Space Grotesk',sans-serif;font-weight:600;">❌ Rejeter</button>
+      </div>
+    </div>`).join('');
+}
+
+function validatePayment(id) {
+  const idx = pendingPayments.findIndex(p => p.id === id);
+  if (idx > -1) {
+    const p = pendingPayments[idx];
+    validatedPayments.unshift({name:p.name, amount:p.amount, plan:p.plan, validated:p.date, expires:'—'});
+    pendingPayments.splice(idx,1);
+    renderPendingPayments();
+    renderValidatedPayments();
+    showToast(`✅ Accès Premium activé pour ${p.name}`);
+  }
+}
+
+function rejectPayment(id) {
+  const idx = pendingPayments.findIndex(p => p.id === id);
+  if (idx > -1) { const name = pendingPayments[idx].name; pendingPayments.splice(idx,1); renderPendingPayments(); showToast(`❌ Paiement rejeté — ${name}`); }
+}
+
+function renderValidatedPayments() {
+  const tbody = document.getElementById('payments-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = validatedPayments.map(p => `
+    <tr>
+      <td class="td-admin" style="font-weight:600;">${p.name}</td>
+      <td class="td-admin" style="color:var(--gold);font-weight:700;">${p.amount}</td>
+      <td class="td-admin"><span class="badge-plan-premium">${p.plan}</span></td>
+      <td class="td-admin" style="color:rgba(245,240,232,0.5);">${p.validated}</td>
+      <td class="td-admin" style="color:rgba(245,240,232,0.5);">${p.expires}</td>
+      <td class="td-admin"><span class="badge-status-active">Actif</span></td>
+    </tr>`).join('');
+}
+
+function addUserModal() { document.getElementById('add-user-modal').classList.add('open'); }
+
+function saveNewUser() {
+  const name = document.getElementById('new-user-name').value.trim();
+  const email = document.getElementById('new-user-email').value.trim();
+  const year = document.getElementById('new-user-year').value;
+  const plan = document.getElementById('new-user-plan').value;
+  if (!name || !email) { alert('Remplissez le nom et l\'email.'); return; }
+  adminUsers.push({id: Date.now(), name, email, year, plan, questions:0, active:true});
+  renderUsersTable(adminUsers);
+  closeModal('add-user-modal');
+  showToast(`✅ Étudiant ${name} ajouté`);
+}
+
+function updateFreeQuota() {
+  const v = parseInt(document.getElementById('free-q-input').value);
+  if (v > 0 && v <= 20) {
+    document.getElementById('free-q-display').textContent = v;
+    showToast(`✅ Quota gratuit mis à ${v} questions`);
+  }
+}
+
+function saveAnnouncement() {
+  const text = document.getElementById('announce-text').value.trim();
+  if (!text) return;
+  const banner = document.getElementById('announce-banner');
+  document.getElementById('announce-banner-text').textContent = text;
+  banner.style.display = 'block';
+  showToast('📢 Annonce publiée');
+}
+
+function updatePrices() {
+  const m = document.getElementById('price-monthly').value;
+  const a = document.getElementById('price-annual').value;
+  showToast(`✅ Prix mis à jour : ${m} DA/mois — ${a} DA/an`);
+}
+
+function changeAdminPass() {
+  const np = document.getElementById('new-pass').value;
+  const cp = document.getElementById('confirm-pass').value;
+  if (!np || np.length < 6) { alert('Le mot de passe doit avoir au moins 6 caractères.'); return; }
+  if (np !== cp) { alert('Les mots de passe ne correspondent pas.'); return; }
+  ADMIN_PASSWORD = np;
+  document.getElementById('new-pass').value = '';
+  document.getElementById('confirm-pass').value = '';
+  document.getElementById('pass-change-msg').style.display = 'block';
+  setTimeout(() => { document.getElementById('pass-change-msg').style.display = 'none'; }, 3000);
+}
+
+function editModules(cycle) {
+  alert(`Modification des modules (${cycle}) — fonctionnalité bientôt disponible. Contactez le développeur pour personnaliser le contenu.`);
+}
+
+// Toast notification
+function showToast(msg) {
+  let t = document.getElementById('admin-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'admin-toast';
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9999;background:#1E3A5F;border:1px solid rgba(201,168,76,0.3);color:var(--cream);padding:12px 20px;border-radius:8px;font-family:Space Grotesk,sans-serif;font-size:0.875rem;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:opacity 0.3s;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => { t.style.opacity = '0'; }, 3000);
+}
+</script>
+</body>
+</html>
